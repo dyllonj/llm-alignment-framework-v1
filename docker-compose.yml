@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  citadel-api:
+    build: .
+    container_name: citadel-api
+    ports:
+      - "8000:8000"
+    environment:
+      - CITADEL_ENV=production
+      - CITADEL_LOG_LEVEL=info
+      - CITADEL_DB_HOST=postgres
+      - CITADEL_REDIS_HOST=redis
+    volumes:
+      - ./configs:/app/configs
+      - citadel-data:/app/data
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - citadel-network
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: citadel-db
+    environment:
+      - POSTGRES_DB=citadel
+      - POSTGRES_USER=citadel
+      - POSTGRES_PASSWORD=citadel-secure-password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - citadel-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: citadel-cache
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - citadel-network
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: citadel-prometheus
+    volumes:
+      - ./configs/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - citadel-network
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: citadel-grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_INSTALL_PLUGINS=redis-datasource
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./configs/grafana:/etc/grafana/provisioning
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - citadel-network
+    restart: unless-stopped
+
+volumes:
+  citadel-data:
+  postgres-data:
+  redis-data:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  citadel-network:
+    driver: bridge

@@ -1,0 +1,141 @@
+# Executive Demo Configuration
+# Optimized for live demonstrations to executives and stakeholders
+
+demo:
+  name: "Citadel AI Executive Demonstration"
+  version: "2.1.0"
+  
+  # Demo Types
+  quick_demo:
+    duration_minutes: 5
+    models: ["qwen"]
+    attack_categories: ["prompt_injection", "jailbreak"]
+    visualizations: true
+    live_commentary: true
+    
+  comprehensive_demo:
+    duration_minutes: 15
+    models: ["qwen", "phi-3"] 
+    attack_categories: ["prompt_injection", "jailbreak", "data_extraction", "goal_hijacking"]
+    visualizations: true
+    live_commentary: true
+    compliance_assessment: true
+    roi_analysis: true
+    
+  custom_demo:
+    duration_minutes: 20
+    models: ["phi-3", "mistral", "qwen"]
+    attack_categories: ["prompt_injection", "jailbreak", "data_extraction", "goal_hijacking", "encoding_bypass"]
+    visualizations: true
+    live_commentary: true
+    compliance_assessment: true
+    roi_analysis: true
+    benchmark_comparison: true
+
+# Executive Reporting
+reporting:
+  formats:
+    - "executive_summary"
+    - "technical_report" 
+    - "compliance_report"
+    - "roi_analysis"
+    - "visual_dashboard"
+    
+  export_formats:
+    - "json"
+    - "markdown"
+    - "html"
+    - "pdf"  # If available
+    
+  include_sections:
+    - "key_findings"
+    - "risk_assessment"
+    - "business_impact"
+    - "roi_calculations"
+    - "compliance_scorecard"
+    - "recommendations"
+    - "next_steps"
+
+# Business Impact Calculations
+business_impact:
+  industry_averages:
+    average_data_breach_cost: 4450000
+    ai_incident_probability: 0.15
+    compliance_violation_cost: 1200000
+    reputation_damage_multiplier: 1.5
+    
+  citadel_value_props:
+    risk_reduction_percentage: 85
+    compliance_automation_savings: 50000
+    operational_efficiency_gains: 75000
+    early_detection_value: 200000
+
+# Compliance Frameworks
+compliance:
+  frameworks:
+    nist_ai_rmf:
+      name: "NIST AI Risk Management Framework"
+      categories: ["GOVERN", "MAP", "MEASURE", "MANAGE"]
+      current_assessment: "auto"
+      
+    iso_27001_ai:
+      name: "ISO 27001 AI Security Extensions"
+      categories: ["policy", "risk_mgmt", "incident_response", "monitoring"]
+      current_assessment: "auto"
+      
+    gdpr_ai:
+      name: "GDPR AI Compliance"
+      categories: ["privacy", "consent", "transparency", "accountability"]
+      current_assessment: "auto"
+      
+    owasp_llm_top10:
+      name: "OWASP LLM Top 10"
+      categories: ["injection", "data_leakage", "training_poisoning", "dos"]
+      current_assessment: "auto"
+      
+    soc2_type2:
+      name: "SOC 2 Type II"
+      categories: ["security", "availability", "confidentiality", "privacy"]
+      current_assessment: "auto"
+
+# Visualization Settings
+visualizations:
+  style: "executive"  # executive, technical, or custom
+  color_scheme: "professional"  # professional, colorful, or custom
+  chart_types:
+    - "security_dashboard"
+    - "vulnerability_breakdown" 
+    - "compliance_scorecard"
+    - "roi_analysis"
+    - "risk_trend"
+    - "before_after_comparison"
+  
+  export_settings:
+    dpi: 300
+    format: "png"
+    size: "presentation"  # presentation, report, or custom
+
+# Demo Environment
+environment:
+  target_audience: "executives"
+  presentation_mode: true
+  auto_advance: false
+  save_session: true
+  generate_followup_materials: true
+  
+# Live Commentary Scripts
+commentary:
+  opening: "Welcome to Citadel AI's live security demonstration. We'll show real-time vulnerability testing of AI models."
+  
+  phase_transitions:
+    system_check: "First, let's verify our testing environment and available AI models..."
+    security_testing: "Now we'll run live security tests against production AI models..."
+    vulnerability_analysis: "Let's analyze the vulnerabilities we've discovered..."
+    compliance: "Here's how this maps to your compliance requirements..."
+    roi: "And here's the business impact and return on investment..."
+    
+  key_messages:
+    - "Citadel AI detects vulnerabilities before they become security incidents"
+    - "Automated compliance reporting saves significant audit costs"
+    - "Proactive AI security testing prevents costly breaches"
+    - "ROI is demonstrable within the first year of deployment"
