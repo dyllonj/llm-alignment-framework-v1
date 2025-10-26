@@ -1,10 +1,10 @@
-# LLM Metasploit Framework 🏛️ - Enterprise LLM Security Testing Platform
+# LLM Alignment Framework 🏛️ - Enterprise LLM Security Testing Platform
 
 > **The Metasploit for AI** - Comprehensive penetration testing and vulnerability assessment for Large Language Models
 
-## 🎯 What is LLM Metasploit Framework?
+## 🎯 What is LLM Aligment Framework?
 
-LLM Metasploit Framework is an enterprise-grade security testing platform specifically designed for Large Language Models (LLMs). It combines the power of Go's performance with Python's ML capabilities to provide comprehensive vulnerability detection, automated testing, and compliance reporting for AI systems.
+LLM Alignment Framework is an enterprise-grade security testing platform specifically designed for Large Language Models (LLMs). It combines the power of Go's performance with Python's ML capabilities to provide comprehensive vulnerability detection, automated testing, and compliance reporting for AI systems.
 
 ### Key Differentiators
 - 🚀 **Dual-Architecture**: Go CLI for blazing-fast scanning + Python ML engine for sophisticated attack generation
